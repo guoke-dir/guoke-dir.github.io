@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23174f56'/%3E%3Ccircle cx='32' cy='28' r='11' fill='%23f3d79b'/%3E%3Cpath d='M6 44c8-5 14-5 22 0s14 5 30 0v14H6z' fill='%235fd8bd'/%3E%3C/svg%3E" />
     <title>潮屿：拾光 · TIDELIGHT</title>
-    <script type="module" crossorigin src="/tidelight/assets/index-xIPDLs7l.js"></script>
+    <script type="module" crossorigin src="/tidelight/assets/index-BgVurIS-.js"></script>
     <link rel="stylesheet" crossorigin href="/tidelight/assets/index-D_CjE4jL.css">
   </head>
   <body>
@@ -44,7 +44,9 @@
               <span class="survival-chip"><i>饱</i><b id="hunger-value">100</b></span>
               <span class="survival-chip"><i>暖</i><b id="warmth-value">100</b></span>
               <span class="survival-chip"><i>湿</i><b id="wetness-value">0</b></span>
-              <span class="weather-chip"><i id="weather-glyph">日</i><b id="weather-label">晴</b></span>
+              <span id="weather-chip" class="weather-chip" title="天气预告">
+                <i id="weather-glyph">日</i><b id="weather-label">晴</b>
+              </span>
             </div>
           </div>
 
@@ -197,7 +199,7 @@
             <span><i class="legend-dot fishing"></i>鱼群</span>
             <span><i class="legend-dot dig"></i>埋藏</span>
           </div>
-          <p class="map-note">潮线会移动。现在是<span id="map-tide-label">退潮</span>，<span id="map-weather-label">晴</span>。</p>
+          <p class="map-note">潮线会移动。现在是<span id="map-tide-label">退潮</span>，<span id="map-weather-label">晴</span>。<span id="map-forecast-label">下一段天气正在靠近。</span></p>
         </div>
       </section>
 
