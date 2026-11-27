@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#071014" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="烬隙" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="烬隙：刃潮 —— 手机触屏 3D 动作游戏" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>烬隙：刃潮</title>
+    <script type="module" crossorigin src="/cinder-rift/assets/index-D_BX6jzC.js"></script>
+    <link rel="stylesheet" crossorigin href="/cinder-rift/assets/index-aGhPAhvT.css">
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="烬隙：刃潮 3D 游戏画面"></canvas>
+    <div class="screen-vignette" aria-hidden="true"></div>
+    <div class="screen-grain" aria-hidden="true"></div>
+
+    <main id="start-screen" class="screen start-screen">
+      <header class="start-header">
+        <div class="brand-mark">
+          <span class="brand-glyph">◈</span>
+          <span>CINDER // BLADE TIDE</span>
+        </div>
+        <div class="header-meta">
+          <span class="live-dot"></span>
+          <span>烬隙观测站 · ONLINE</span>
+        </div>
+      </header>
+
+      <section class="title-block">
+        <p class="eyebrow"><span>01</span> 触屏动作试炼</p>
+        <h1>烬隙<span>·</span><br /><em>刃潮</em></h1>
+        <p class="title-en">CINDER RIFT // BLADE TIDE</p>
+        <p class="title-copy">
+          烬隙正在吞没最后一座浮空祭坛。<br />
+          化身「岚」，在四轮裂潮中夺取余烬，直面主君。
+        </p>
+        <div id="protocol-select" class="protocol-select" aria-label="选择作战协议">
+          <div class="protocol-head">
+            <span>作战协议</span>
+            <small>选择起始战斗风格</small>
+          </div>
+          <div class="protocol-grid">
+            <button class="protocol-card selected" type="button" data-protocol="blade" aria-pressed="true">
+              <i></i><small>EDGE</small><strong>裂锋</strong><span>终结强化</span>
+            </button>
+            <button class="protocol-card" type="button" data-protocol="wraith" aria-pressed="false">
+              <i></i><small>WRAITH</small><strong>影袭</strong><span>极限蓄能</span>
+            </button>
+            <button class="protocol-card" type="button" data-protocol="warden" aria-pressed="false">
+              <i></i><small>WARDEN</small><strong>守烬</strong><span>持续回复</span>
+            </button>
+          </div>
+          <p id="protocol-detail" class="protocol-detail">连击终结技伤害 +30%，移动速度 +4%。</p>
+          <div id="danger-select" class="danger-select">
+            <div class="danger-head"><span>危险协议</span><small id="danger-unlock-note">通关一次解锁</small></div>
+            <div class="danger-grid">
+              <button class="danger-card selected" type="button" data-danger="standard" aria-pressed="true"><strong>标准</strong><span>无修正</span></button>
+              <button class="danger-card locked" type="button" data-danger="rush" aria-pressed="false" disabled><strong>疾潮</strong><span>高速敌潮</span></button>
+              <button class="danger-card locked" type="button" data-danger="frenzy" aria-pressed="false" disabled><strong>狂怒</strong><span>高危强敌</span></button>
+              <button class="danger-card locked" type="button" data-danger="void" aria-pressed="false" disabled><strong>绝境</strong><span>极限挑战</span></button>
+            </div>
+            <p id="danger-detail" class="danger-detail">标准难度，不附加额外限制。</p>
+          </div>
+        </div>
+        <button id="start-btn" class="primary-btn" type="button">
+          <span class="btn-cut"></span>
+          <span>踏入裂隙</span>
+          <small>START RUN</small>
+        </button>
+        <button id="continue-btn" class="continue-btn hidden" type="button">
+          <span>继续战斗</span>
+          <small id="continue-summary">区域 I · 00:00</small>
+        </button>
+        <p class="start-footnote">单局 3–5 分钟 · 自动锁定 · 连击蓄能</p>
+      </section>
+
+      <aside class="briefing">
+        <div class="briefing-head">
+          <span>作战简报</span>
+          <span class="mono">R-07</span>
+        </div>
+        <div class="hunter-card">
+          <div class="hunter-portrait">
+            <div class="portrait-ring"></div>
+            <span>岚</span>
+            <small>CINDER HUNTER</small>
+          </div>
+          <div>
+            <strong>断界行者 · 岚</strong>
+            <p>三连斩 / 相位闪避 / 裂界跃击</p>
+          </div>
+        </div>
+        <div class="brief-row">
+          <span>区域</span><b>失落中庭 · 祭坛环</b>
+        </div>
+        <div class="brief-row">
+          <span>威胁</span><b class="ember-text">裂礁生物 / 主君</b>
+        </div>
+        <div class="brief-row">
+          <span>协议</span><b>开局选流派 · 升级三选一</b>
+        </div>
+        <div class="brief-row">
+          <span>超载</span><b class="ember-text">连击蓄能 · 无视冷却</b>
+        </div>
+        <div class="control-preview">
+          <div class="mini-stick"><i></i></div>
+          <p><b>左侧移动</b><span>右侧连斩、闪避、弹反与裂界技能</span></p>
+        </div>
+      </aside>
+
+      <footer class="start-footer">
+        <span>CINDER RIFT // BUILD 2.6.0</span>
+        <span class="footer-rule"></span>
+        <button id="install-btn" class="text-btn hidden" type="button">安装到主屏</button>
+        <button id="archive-btn" class="text-btn" type="button">战斗档案</button>
+        <button id="meta-start-btn" class="text-btn" type="button">余烬铭刻 <b id="ember-balance" class="mono">0</b></button>
+        <button id="daily-btn" class="text-btn" type="button">每日裂隙</button>
+        <button id="training-btn" class="text-btn" type="button">训练场</button>
+        <button id="challenge-code-btn" class="text-btn" type="button">挑战码</button>
+        <button id="start-audio-btn" class="text-btn" type="button" aria-label="切换声音">声音：开</button>
+      </footer>
+      <p id="challenge-note" class="challenge-note hidden"></p>
+      <div id="challenge-code-panel" class="challenge-code-panel hidden">
+        <label for="challenge-code-input">输入挑战码</label>
+        <input id="challenge-code-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="粘贴挑战码" />
+        <button id="challenge-code-apply" type="button">载入</button>
+        <button id="challenge-code-close" type="button" aria-label="关闭挑战码输入">×</button>
+      </div>
+      <div id="loading-label" class="loading-label"><span></span>正在构筑裂隙</div>
+    </main>
+
+    <section id="archive-screen" class="screen overlay-screen archive-screen hidden" aria-label="战斗档案与敌人图鉴">
+      <div class="archive-panel">
+        <header class="archive-head">
+          <div>
+            <span class="eyebrow"><span>◈</span> COMBAT ARCHIVE</span>
+            <h2>战斗档案</h2>
+          </div>
+          <button id="archive-close" class="archive-close" type="button" aria-label="关闭档案">×</button>
+        </header>
+        <div class="archive-tabs" role="tablist" aria-label="档案分类">
+          <button id="history-tab" class="selected" type="button" data-tab="history" role="tab" aria-selected="true">战斗记录</button>
+          <button id="bestiary-tab" type="button" data-tab="bestiary" role="tab" aria-selected="false">敌人图鉴</button>
+          <button id="meta-tab" type="button" data-tab="meta" role="tab" aria-selected="false">余烬铭刻</button>
+        </div>
+        <div id="archive-history" class="archive-history"></div>
+        <div id="archive-bestiary" class="archive-bestiary hidden"></div>
+        <div id="archive-meta" class="archive-meta hidden"></div>
+      </div>
+    </section>
+
+    <section id="game-ui" class="game-ui hidden" aria-label="游戏界面">
+      <header class="top-hud">
+        <div class="player-status">
+          <div class="level-badge"><small>LV</small><b id="player-level">01</b></div>
+          <div class="status-main">
+            <div class="status-line">
+              <span class="callsign"><i id="protocol-badge" class="protocol-badge">EDGE</i>断界行者 · 岚</span>
+              <span id="hp-text" class="mono">100 / 100</span>
+            </div>
+            <div class="hp-track"><i id="hp-fill"></i><span class="hp-gloss"></span></div>
+            <div class="xp-line">
+              <div class="xp-track"><i id="xp-fill"></i></div>
+              <span id="xp-text" class="mono">0 XP</span>
+            </div>
+            <div class="surge-line">
+              <span>CINDER SURGE</span>
+              <div class="surge-track"><i id="surge-fill"></i></div>
+              <b id="surge-value" class="mono">0%</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-status">
+          <div class="stage-kicker"><span id="stage-id">I</span><span id="stage-name">裂潮</span></div>
+          <h2 id="stage-title">灰烬猎场</h2>
+          <p id="stage-objective">清除裂礁猎犬</p>
+          <span id="run-mode-badge" class="run-mode-badge hidden">每日裂隙</span>
+          <div class="stage-progress"><i id="stage-fill"></i></div>
+          <span id="stage-count" class="stage-count mono">0 / 0</span>
+        </div>
+
+        <div class="utility">
+          <button id="audio-btn" class="icon-btn" type="button" aria-label="切换声音"><span>♪</span></button>
+          <button id="pause-btn" class="icon-btn" type="button" aria-label="暂停"><span>Ⅱ</span></button>
+        </div>
+      </header>
+
+      <aside id="perf-panel" class="perf-panel hidden" aria-label="性能诊断">
+        <span>PERF // LIVE</span>
+        <div><small>FPS</small><b id="perf-fps" class="mono">--</b></div>
+        <div><small>FRAME</small><b id="perf-frame" class="mono">--</b></div>
+        <div><small>DRAW</small><b id="perf-draw" class="mono">--</b></div>
+        <div><small>RES</small><b id="perf-res" class="mono">--</b></div>
+        <div><small>QUALITY</small><b id="perf-quality" class="mono">--</b></div>
+        <div><small>ACTORS</small><b id="perf-actors" class="mono">--</b></div>
+      </aside>
+
+      <div id="boss-panel" class="boss-panel hidden">
+        <div class="boss-heading">
+          <div>
+            <span class="boss-title">CINDER SOVEREIGN // OMEGA</span>
+            <strong id="boss-name">烬隙主君 · 烛渊</strong>
+          </div>
+          <span id="boss-phase" class="boss-phase">PHASE I</span>
+        </div>
+        <div class="boss-track"><i id="boss-fill"></i><span class="boss-track-ticks"></span></div>
+        <div class="boss-sub"><span id="boss-pattern">正在苏醒</span><span id="boss-hp-text">2100 / 2100</span></div>
+      </div>
+
+      <div id="midboss-panel" class="midboss-panel hidden">
+        <div class="midboss-heading">
+          <div>
+            <span>RIFT WARDEN // ELITE COMMANDER</span>
+            <strong id="midboss-name">裂潮监军 · 铁颚</strong>
+          </div>
+          <em id="midboss-phase" class="mono">PHASE I</em>
+        </div>
+        <div class="midboss-track"><i id="midboss-fill"></i></div>
+        <div class="midboss-sub">
+          <span id="midboss-pattern">盾击蓄力</span>
+          <b id="midboss-hp-text" class="mono">0 / 0</b>
+        </div>
+      </div>
+
+      <div id="boss-alert" class="boss-alert hidden" aria-hidden="true"></div>
+      <div id="boss-warning" class="boss-warning hidden" aria-live="assertive">
+        <span id="boss-warning-kicker">PHASE I // INCOMING</span>
+        <strong id="boss-warning-name">裂界震波</strong>
+        <small id="boss-warning-tip">离开预警区域</small>
+        <i class="boss-warning-track"><b id="boss-warning-fill"></b></i>
+        <em id="boss-warning-time" class="mono">1.0</em>
+      </div>
+
+      <div id="target-panel" class="target-panel hidden">
+        <div class="target-lock"><span></span></div>
+        <div class="target-copy">
+          <span id="target-kicker" class="target-kicker">AUTO LOCK</span>
+          <strong id="target-name">裂礁猎犬</strong>
+          <div class="target-track"><i id="target-fill"></i></div>
+        </div>
+        <button id="target-cycle-btn" class="target-cycle" type="button" aria-label="切换锁定目标">⇄</button>
+      </div>
+
+      <div id="enemy-bars" class="enemy-bars" aria-hidden="true"></div>
+      <div id="lock-reticle" class="lock-reticle hidden" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="threat-markers" class="threat-markers" aria-hidden="true"></div>
+
+      <div id="combo-display" class="combo-display">
+        <span id="combo-num">0</span>
+        <div><b>COMBO</b><small id="combo-rank">C · 连击</small></div>
+      </div>
+
+      <div id="event-toast" class="event-toast hidden">
+        <span id="event-tag">世界事件</span>
+        <strong id="event-name">余烬风暴</strong>
+        <p id="event-desc"></p>
+      </div>
+
+      <div id="stage-banner" class="stage-banner hidden">
+        <span id="banner-kicker">区域 II</span>
+        <h2 id="banner-title">失落中庭</h2>
+        <p id="banner-sub">击溃哨兵阵列</p>
+      </div>
+
+      <div id="boss-intro" class="boss-intro hidden">
+        <span id="boss-intro-kicker">WARNING // SOVEREIGN CLASS</span>
+        <h2 id="boss-intro-title">烬隙主君 · 烛渊</h2>
+        <p id="boss-intro-sub">主君正在苏醒</p>
+      </div>
+
+      <aside id="tutorial-panel" class="tutorial-panel hidden" aria-label="初次战斗任务">
+        <header><span>FIRST DESCENT</span><b>四步上手</b></header>
+        <ul id="tutorial-steps">
+          <li data-step="move"><i>○</i><span>移动 6 米</span></li>
+          <li data-step="attack"><i>○</i><span>连斩命中敌人</span></li>
+          <li data-step="dash"><i>○</i><span>使用相位闪避</span></li>
+          <li data-step="skill"><i>○</i><span>释放裂界跃击</span></li>
+        </ul>
+      </aside>
+
+    <div id="hint-toast" class="hint-toast" aria-live="polite">
+        <span class="hint-icon">◇</span>
+        <span id="hint-text">按住攻击连续斩击，靠近敌人会自动转向</span>
+      </div>
+
+      <div class="touch-layer">
+        <div id="joystick-zone" class="joystick-zone">
+          <div class="joystick-ring"></div>
+          <div id="joystick-knob" class="joystick-knob"><span></span></div>
+          <small>移动</small>
+        </div>
+
+        <div class="action-cluster">
+          <button id="skill-btn" class="ability skill-btn" type="button" aria-label="裂界跃击">
+            <span class="skill-charge-ring" aria-hidden="true"></span>
+            <span class="cooldown-mask"></span>
+            <span id="skill-icon" class="ability-icon">✦</span>
+            <span id="skill-label" class="ability-label">裂界</span>
+            <span id="skill-cd" class="cooldown-text mono">就绪</span>
+            <span id="skill-charge" class="skill-charge mono">0%</span>
+          </button>
+          <button id="guard-btn" class="ability guard-btn" type="button" aria-label="余烬弹反">
+            <span class="ability-icon">◇</span>
+            <span class="ability-label">弹反</span>
+            <span id="guard-cd" class="cooldown-text mono">就绪</span>
+          </button>
+          <button id="dash-btn" class="ability dash-btn" type="button" aria-label="相位闪避">
+            <span class="ability-icon">»</span>
+            <span class="ability-label">闪避</span>
+            <span id="dash-charges" class="charge-pips"><i></i></span>
+          </button>
+          <button id="attack-btn" class="ability attack-btn" type="button" aria-label="连斩">
+            <span class="attack-sheen"></span>
+            <span class="ability-icon">⌁</span>
+            <span class="ability-label">连斩</span>
+            <span class="hold-note">按住</span>
+          </button>
+        </div>
+        <p class="touch-tip">拖动移动 · 自动锁定 · 点 ⇄ 切换目标</p>
+      </div>
+
+      <div id="hit-flash" class="hit-flash"></div>
+    </section>
+
+    <section id="upgrade-screen" class="screen overlay-screen hidden" aria-label="强化选择">
+      <div class="upgrade-head">
+        <span class="eyebrow"><span>+</span> LEVEL UP</span>
+        <h2>选择一项余烬强化</h2>
+        <p>每次升级暂停战斗。选定的能力会保留至本局结束。</p>
+        <span id="upgrade-level" class="upgrade-level mono">LV.02</span>
+        <div class="upgrade-tools">
+          <button id="reroll-btn" type="button">刷新 <b id="reroll-count" class="mono">1</b></button>
+          <button id="skip-btn" type="button">跳过 <b id="skip-count" class="mono">1</b></button>
+        </div>
+      </div>
+      <div id="upgrade-cards" class="upgrade-cards"></div>
+      <p class="upgrade-foot">选择卡牌 · 刷新或跳过 · 可组合进化</p>
+    </section>
+
+    <section id="pact-screen" class="screen overlay-screen pact-screen hidden" aria-label="余烬誓约">
+      <div class="pact-card">
+        <span class="eyebrow"><span>◇</span> CINDER PACT</span>
+        <h2>选择下一区域的誓约</h2>
+        <p>风险与补给不可兼得。誓约只作用于下一区域，Boss 战不会继承区域修正。</p>
+        <div id="pact-cards" class="pact-cards"></div>
+        <small class="pact-foot">选择会立即进入下一区域 · 可刷新页面恢复本次抉择</small>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen overlay-screen hidden" aria-label="暂停">
+      <div class="pause-card">
+        <span class="eyebrow"><span>Ⅱ</span> PAUSED</span>
+        <h2>裂隙暂息</h2>
+        <p>调整声音、反馈与画质，或继续战斗。</p>
+        <p id="pause-run-info" class="pause-run-info">区域 I · 00:00 · 种子 ----</p>
+        <button id="resume-btn" class="primary-btn compact" type="button"><span>继续战斗</span><small>RESUME</small></button>
+        <div class="pause-settings">
+          <label class="setting-row" for="music-volume">
+            <span>音乐</span>
+            <input id="music-volume" type="range" min="0" max="100" value="70" />
+            <b id="music-volume-value" class="mono">70</b>
+          </label>
+          <label class="setting-row" for="sfx-volume">
+            <span>音效</span>
+            <input id="sfx-volume" type="range" min="0" max="100" value="78" />
+            <b id="sfx-volume-value" class="mono">78</b>
+          </label>
+          <div class="setting-row">
+            <span>震屏</span>
+            <button id="shake-toggle" class="setting-toggle" type="button" aria-pressed="true">开启</button>
+          </div>
+          <div class="setting-row">
+            <span>触觉</span>
+            <button id="haptics-toggle" class="setting-toggle" type="button" aria-pressed="true">开启</button>
+          </div>
+          <div class="setting-row">
+            <span>性能诊断</span>
+            <button id="perf-toggle" class="setting-toggle" type="button" aria-pressed="false">关闭</button>
+          </div>
+          <button id="perf-copy" class="perf-copy hidden" type="button">复制性能报告</button>
+          <div class="setting-row">
+            <span>左手布局</span>
+            <button id="left-hand-toggle" class="setting-toggle" type="button" aria-pressed="false">关闭</button>
+          </div>
+          <label class="setting-row" for="control-scale">
+            <span>按钮大小</span>
+            <input id="control-scale" type="range" min="85" max="115" value="100" />
+            <b id="control-scale-value" class="mono">100%</b>
+          </label>
+          <div class="setting-row">
+            <span>减少闪光</span>
+            <button id="flash-toggle" class="setting-toggle" type="button" aria-pressed="false">关闭</button>
+          </div>
+          <div class="setting-row">
+            <span>画质 <em id="quality-status" class="quality-status">自动 · 均衡 1.75x</em></span>
+            <div class="quality-options" role="group" aria-label="画质">
+              <button type="button" data-quality="low">低</button>
+              <button type="button" data-quality="balanced">均衡</button>
+              <button type="button" data-quality="high">高</button>
+              <button type="button" data-quality="auto" aria-pressed="true">自动</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>渲染锐度 <em id="resolution-status" class="quality-status">标准 · 683×1477</em></span>
+            <div class="quality-options resolution-options" role="group" aria-label="渲染锐度">
+              <button type="button" data-resolution="0.85">流畅</button>
+              <button type="button" data-resolution="1" aria-pressed="true">标准</button>
+              <button type="button" data-resolution="1.18">锐利</button>
+            </div>
+          </div>
+        </div>
+        <div class="pause-actions">
+          <button id="reset-settings-btn" class="text-btn" type="button">恢复默认设置</button>
+          <button id="fullscreen-btn" class="text-btn" type="button">切换全屏</button>
+          <button id="quit-btn" class="text-btn danger" type="button">返回标题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden" aria-label="战斗结算" role="status" aria-live="polite">
+      <div class="result-backdrop"></div>
+      <div class="result-content">
+        <span id="result-kicker" class="eyebrow"><span>◇</span> CINDER SECURED</span>
+        <h2 id="result-title">裂隙已净化</h2>
+        <p id="result-sub">你守住了最后的余烬。</p>
+        <div class="result-rating">
+          <span>战斗评级</span>
+          <b id="result-grade">B</b>
+          <small id="result-best">BEST --</small>
+        </div>
+        <div class="result-protocol"><span>作战协议</span><b id="result-protocol">裂锋协议</b></div>
+        <div class="result-protocol"><span>危险协议</span><b id="result-danger">标准协议</b></div>
+        <div class="result-protocol"><span>随机事件</span><b id="result-events">--</b></div>
+        <div class="result-ember"><span>余烬收获</span><b id="result-embers">+0</b><small id="result-ember-total">持有 0</small></div>
+        <div class="result-stats">
+          <div><span>用时</span><b id="result-time">00:00</b></div>
+          <div><span>击破</span><b id="result-kills">0</b></div>
+          <div><span>等级</span><b id="result-level">01</b></div>
+          <div><span>完美闪避 / 弹反</span><b id="result-dodges">0</b></div>
+          <div><span>最高连击</span><b id="result-combo">0</b></div>
+          <div><span>超载释放 / 元素反应</span><b id="result-overdrive">0 / 0</b></div>
+        </div>
+        <div class="result-upgrades">
+          <span>本局强化</span>
+          <div id="result-upgrade-list"></div>
+        </div>
+        <button id="result-challenge" class="result-challenge" type="button">挑战码 -- · 点击复制</button>
+        <button id="replay-btn" class="primary-btn" type="button"><span>再次踏入</span><small>NEW RUN</small></button>
+        <button id="retry-btn" class="text-btn" type="button">重试本局 · 同种子</button>
+        <button id="share-btn" class="text-btn share-btn" type="button">分享战绩 / 挑战码</button>
+        <button id="menu-btn" class="text-btn" type="button">返回标题</button>
+      </div>
+    </section>
+
+    <div id="rotate-hint" class="rotate-hint hidden">
+      <span>↻</span>
+      <p>横屏可以获得更开阔的战斗视野</p>
+      <small>仍然可以竖屏游玩</small>
+    </div>
+
+    <div id="damage-number-layer" class="damage-number-layer" aria-hidden="true"></div>
+    <div id="pwa-toast" class="pwa-toast hidden" role="status">
+      <span id="pwa-toast-text">离线模式</span>
+      <button id="pwa-update-btn" class="hidden" type="button">立即更新</button>
+    </div>
+  </body>
+</html>

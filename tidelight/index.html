@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#174f56" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23174f56'/%3E%3Ccircle cx='32' cy='28' r='11' fill='%23f3d79b'/%3E%3Cpath d='M6 44c8-5 14-5 22 0s14 5 30 0v14H6z' fill='%235fd8bd'/%3E%3C/svg%3E" />
+    <title>潮屿：拾光 · TIDELIGHT</title>
+    <script type="module" crossorigin src="/tidelight/assets/index-CUIMJVYK.js"></script>
+    <link rel="stylesheet" crossorigin href="/tidelight/assets/index-D_CjE4jL.css">
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game" aria-label="潮屿游戏画面"></canvas>
+
+      <div id="hud" class="hud" aria-live="polite">
+        <section class="hud-top">
+          <div class="day-card glass">
+            <div class="day-line">
+              <span id="day-label">第 1 天</span>
+              <span class="day-rule"></span>
+              <span id="clock-label">07:24</span>
+            </div>
+            <div class="tide-head">
+              <span id="tide-name">退潮</span>
+              <span id="tide-countdown">潮位 18%</span>
+            </div>
+            <div class="tide-track" aria-hidden="true">
+              <span class="tide-low">低</span>
+              <div class="tide-bar"><i id="tide-fill"></i><b id="tide-marker"></b></div>
+              <span class="tide-high">高</span>
+            </div>
+            <div class="vitals">
+              <span class="vital-label">体力</span>
+              <div class="vital-track"><i id="stamina-fill"></i></div>
+              <span id="stamina-label" class="vital-value">100</span>
+            </div>
+            <div class="survival-row">
+              <span class="survival-chip"><i>饱</i><b id="hunger-value">100</b></span>
+              <span class="survival-chip"><i>暖</i><b id="warmth-value">100</b></span>
+              <span class="survival-chip"><i>湿</i><b id="wetness-value">0</b></span>
+              <span class="weather-chip"><i id="weather-glyph">日</i><b id="weather-label">晴</b></span>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button id="settings-button" class="round-icon glass" title="设置" aria-label="打开设置">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" />
+                <path d="M19 12a7.6 7.6 0 0 0-.08-1l1.55-1.2-1.8-3.1-1.82.74a7.4 7.4 0 0 0-1.73-1l-.27-1.95h-3.6l-.27 1.95a7.4 7.4 0 0 0-1.73 1L9.43 6.7l-1.8 3.1L9.18 11a7.6 7.6 0 0 0 0 2l-1.55 1.2 1.8 3.1 1.82-.74a7.4 7.4 0 0 0 1.73 1l.27 1.95h3.6l.27-1.95a7.4 7.4 0 0 0 1.73-1l1.82.74 1.8-3.1L19.08 13c.05-.33.08-.66.08-1z" />
+              </svg>
+            </button>
+            <button id="sound-button" class="round-icon glass" title="声音" aria-label="切换声音">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.2l4.3 3.2V6.3L7.2 9.5H4z" />
+                <path class="sound-wave" d="M15 8.6c1.6 1.7 1.6 5.1 0 6.8M17.8 6.4c3 2.9 3 8.3 0 11.2" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <div id="buff-row" class="buff-row" aria-live="polite"></div>
+
+        <section id="goal-card" class="goal-card glass">
+          <div class="goal-kicker"><span class="pulse-dot"></span> 拾光计划</div>
+          <div class="goal-title" id="goal-title">点亮北岸灯塔</div>
+          <div class="goal-sub" id="goal-sub">让失落的灯重新照见潮汐</div>
+          <div class="goal-progress"><i id="goal-fill"></i></div>
+        </section>
+
+        <button id="guide-card" class="guide-card glass" aria-label="查看引导">
+          <span id="guide-kicker" class="guide-kicker">下一件事</span>
+          <strong id="guide-title">先认识这座岛</strong>
+          <small id="guide-text">走近椰树、礁石或海麻，按右侧的大按钮采集。</small>
+          <span class="guide-arrow">›</span>
+        </button>
+
+        <div id="interaction-hint" class="interaction-hint"></div>
+
+        <section class="controls" aria-label="游戏控制">
+          <div id="joystick" class="joystick" aria-label="移动摇杆">
+            <span class="joystick-ring"></span>
+            <span id="joystick-knob" class="joystick-knob"></span>
+            <span class="joystick-mark n">N</span>
+            <span class="joystick-mark e">E</span>
+            <span class="joystick-mark s">S</span>
+            <span class="joystick-mark w">W</span>
+          </div>
+
+          <div class="bottom-center">
+            <button id="inventory-strip" class="inventory-strip glass" aria-label="打开制作与背包">
+              <span id="bag-summary">背包还空着</span>
+              <span class="strip-arrow">⌃</span>
+            </button>
+          </div>
+
+          <div class="right-controls">
+            <div class="side-buttons">
+              <button id="map-button" class="round-icon glass" aria-label="打开地图" title="地图 (M)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.5 5.5l5-2 7 2 5-2v15l-5 2-7-2-5 2v-15z" />
+                  <path d="M8.5 3.5v15M15.5 5.5v15" />
+                </svg>
+              </button>
+              <button id="build-button" class="round-icon glass" aria-label="打开建造" title="建造 (B)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14.8 3.7l5.5 5.5-2.4 2.4-5.5-5.5 2.4-2.4z" />
+                  <path d="M11.3 7.2L3 15.5V21h5.5l8.3-8.3" />
+                </svg>
+              </button>
+              <button id="craft-button" class="round-icon glass" aria-label="打开制作" title="制作 (C)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 8V6a5 5 0 0 1 10 0v2" />
+                  <path d="M4.5 8h15l-1.2 12h-12.6L4.5 8z" />
+                  <path d="M9.5 12h5" />
+                </svg>
+              </button>
+              <button id="raft-button" class="round-icon raft-button glass" aria-label="乘坐木筏" title="乘筏">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 14.5h16l-2.2 4H6.2L4 14.5z" />
+                  <path d="M12 13V4.5M12 5l6 4.5-6 2.4" />
+                  <path d="M7 18.5c1 1 2 1 3 0s2-1 3 0 2 1 3 0 2-1 3 0" />
+                </svg>
+                <span id="raft-badge" class="raft-badge">乘筏</span>
+              </button>
+            </div>
+
+            <button id="action-button" class="action-button" aria-label="互动">
+              <span class="action-ripple"></span>
+              <svg id="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.5 12.5V6.8a1.5 1.5 0 0 1 3 0v4.4-6a1.5 1.5 0 0 1 3 0v6.2-4.1a1.5 1.5 0 0 1 3 0v7.2c0 3.4-2.2 5.5-5.7 5.5-2.4 0-3.8-1.1-5.1-3.3l-1.9-3.2a1.6 1.6 0 0 1 2.7-1.7l1 1.7z" />
+              </svg>
+              <span id="action-label" class="action-label">互动</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+        <div id="build-banner" class="build-banner glass" hidden>
+          <div>
+            <strong id="build-name">火堆</strong>
+            <span id="build-help">点按空地选择位置 · 再按建造确认</span>
+          </div>
+          <div class="build-tools">
+            <button id="build-rotate" class="text-button">旋转</button>
+            <button id="build-repeat" class="text-button">连续</button>
+            <button id="build-cancel" class="text-button">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="panel" class="panel" hidden>
+        <div class="panel-grabber"></div>
+        <header class="panel-head">
+          <div>
+            <div class="panel-kicker">漂流手册</div>
+            <h2 id="panel-title">制作</h2>
+          </div>
+          <button id="panel-close" class="round-icon light" aria-label="关闭面板">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <nav class="panel-tabs" aria-label="手册分类">
+          <button class="panel-tab active" data-tab="craft">制作</button>
+          <button class="panel-tab" data-tab="build">建造</button>
+          <button class="panel-tab" data-tab="bag">背包</button>
+          <button class="panel-tab" data-tab="journal">发现</button>
+          <button class="panel-tab" data-tab="island">岛民<span id="island-badge" class="tab-badge" hidden></span></button>
+          <button class="panel-tab" data-tab="settings">设置</button>
+        </nav>
+        <div id="panel-body" class="panel-body"></div>
+      </section>
+
+      <section id="map-overlay" class="map-overlay" hidden>
+        <div class="map-sheet">
+          <header class="panel-head map-head">
+            <div>
+              <div class="panel-kicker">潮汐图</div>
+              <h2>屿与光</h2>
+            </div>
+            <button id="map-close" class="round-icon light" aria-label="关闭地图">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </header>
+          <div class="map-frame"><canvas id="map-canvas"></canvas></div>
+          <div class="map-legend">
+            <span><i class="legend-dot player"></i>你</span>
+            <span><i class="legend-dot goal"></i>灯塔</span>
+            <span><i class="legend-dot camp"></i>营地</span>
+            <span><i class="legend-dot discovered"></i>已发现</span>
+            <span><i class="legend-dot trader"></i>岛民</span>
+            <span><i class="legend-dot fishing"></i>鱼群</span>
+            <span><i class="legend-dot dig"></i>埋藏</span>
+          </div>
+          <p class="map-note">潮线会移动。现在是<span id="map-tide-label">退潮</span>，<span id="map-weather-label">晴</span>。</p>
+        </div>
+      </section>
+
+      <input id="import-save" type="file" accept="application/json,.json" hidden />
+
+      <section id="intro" class="intro">
+        <div class="intro-grain"></div>
+        <div class="intro-inner">
+          <div class="intro-eyebrow"><span></span> 一场没有路线图的漂流</div>
+          <h1>潮屿<span>拾光</span></h1>
+          <p class="intro-en">T I D E L I G H T</p>
+          <p class="intro-copy">
+            潮水会改写道路，树会重新长起。<br />
+            采摘、建造、驯养，或只是往北岸走。
+          </p>
+          <div class="intro-chips">
+            <span>采集</span><span>自由建造</span><span>驯养</span><span>岛民</span><span>远航</span>
+          </div>
+          <div class="intro-actions">
+            <button id="start-button" class="primary-button">登上潮屿</button>
+            <button id="continue-button" class="ghost-button" hidden>继续旅程</button>
+          </div>
+          <div class="intro-controls">
+            <span><b>左侧</b> 移动</span>
+            <span><b>右侧</b> 采集 / 互动</span>
+            <span class="desktop-only"><b>WASD</b> 移动 · <b>E</b> 互动</span>
+          </div>
+          <button id="intro-mute" class="intro-mute" aria-label="切换声音">声音：开</button>
+        </div>
+        <div class="intro-save" id="intro-save">海风会替你记住这里的一切。</div>
+      </section>
+    </main>
+  </body>
+</html>
