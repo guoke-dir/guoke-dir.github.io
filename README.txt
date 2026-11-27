@@ -5,4 +5,4 @@ Entry page: /
 Games: /cinder-rift/  /omega-rift/  /tidelight/
 
 Built games: cinder-rift, omega-rift, tidelight
-Built: 2026-11-27T11:54:47.257Z
+Built: 2026-11-27T11:55:23.580Z
